@@ -4,4 +4,8 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 .env
-outputs/
+outputs/*
+!outputs/metrics.json
+!outputs/oof_predictions.csv
+.packaging-validation/
+.DS_Store

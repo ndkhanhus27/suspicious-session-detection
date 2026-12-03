@@ -123,7 +123,8 @@ def run_replay(
         summary["model_sha256"] = scorer.metadata["model_sha256"]
         records = replay_sessions(input_path)
         first = next(records, None)  # Validate header before opening prediction files.
-        LOGGER.info("Replay started: input=%s rate=%s output=%s", input_path, rate, output_dir)
+        rate_description = f"{rate} records/s" if rate else "unlimited (no replay delay)"
+        LOGGER.info("Replay started: input=%s rate=%s output=%s", input_path, rate_description, output_dir)
         with output_paths[0].open("w", encoding="utf-8", newline="") as predictions, output_paths[1].open("w", encoding="utf-8") as rejected:
             writer = csv.DictWriter(predictions, fieldnames=PREDICTION_COLUMNS)
             writer.writeheader()
@@ -192,6 +193,7 @@ def run_replay(
     LOGGER.info("Replay completed: total=%d scored=%d recovered=%d rejected=%d throughput=%.2f records/s",
                 summary["total_records"], summary["scored_records"], summary["recovered_records"],
                 summary["rejected_records"], summary["throughput_records_per_second"])
+    LOGGER.info("Predictions saved: %s", output_paths[0])
     return summary
 
 

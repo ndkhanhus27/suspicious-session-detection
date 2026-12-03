@@ -1,0 +1,196 @@
+{
+  "primary_metric": "average_precision",
+  "threshold": 0.5,
+  "threshold_policy": "Fixed before evaluation; no threshold tuning",
+  "validation": {
+    "method": "StratifiedGroupKFold",
+    "n_splits": 5,
+    "group_column": "account_id",
+    "shuffle": false,
+    "random_state": null,
+    "split_policy": "Deterministic nonshuffled split; selected for valid stratification, not model metrics",
+    "shuffle_workaround_reference": "https://github.com/scikit-learn/scikit-learn/issues/32478",
+    "std_definition": "Sample standard deviation across folds (ddof=1)"
+  },
+  "rows": 15368,
+  "accounts": 140,
+  "positive_count": 646,
+  "positive_rate": 0.0420353982300885,
+  "folds": [
+    {
+      "fold": 1,
+      "train_rows": 12217,
+      "validation_rows": 3151,
+      "train_accounts": 111,
+      "validation_accounts": 29,
+      "account_overlap": 0,
+      "train_positives": 473,
+      "validation_positives": 173,
+      "train_positive_rate": 0.03871654252271425,
+      "validation_positive_rate": 0.054903205331640746,
+      "average_precision": 0.8900192351543706,
+      "roc_auc": 0.9886547591780961,
+      "precision": 0.8,
+      "recall": 0.7630057803468208,
+      "f1": 0.7810650887573964,
+      "confusion_matrix": [
+        [
+          2945,
+          33
+        ],
+        [
+          41,
+          132
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "train_rows": 12285,
+      "validation_rows": 3083,
+      "train_accounts": 112,
+      "validation_accounts": 28,
+      "account_overlap": 0,
+      "train_positives": 512,
+      "validation_positives": 134,
+      "train_positive_rate": 0.04167684167684168,
+      "validation_positive_rate": 0.04346415828738242,
+      "average_precision": 0.9575725233484479,
+      "roc_auc": 0.9914289184798288,
+      "precision": 0.9516129032258065,
+      "recall": 0.8805970149253731,
+      "f1": 0.9147286821705426,
+      "confusion_matrix": [
+        [
+          2943,
+          6
+        ],
+        [
+          16,
+          118
+        ]
+      ]
+    },
+    {
+      "fold": 3,
+      "train_rows": 12298,
+      "validation_rows": 3070,
+      "train_accounts": 112,
+      "validation_accounts": 28,
+      "account_overlap": 0,
+      "train_positives": 529,
+      "validation_positives": 117,
+      "train_positive_rate": 0.04301512441047325,
+      "validation_positive_rate": 0.03811074918566775,
+      "average_precision": 0.8395979103562501,
+      "roc_auc": 0.9672909774501376,
+      "precision": 0.8053097345132744,
+      "recall": 0.7777777777777778,
+      "f1": 0.7913043478260869,
+      "confusion_matrix": [
+        [
+          2931,
+          22
+        ],
+        [
+          26,
+          91
+        ]
+      ]
+    },
+    {
+      "fold": 4,
+      "train_rows": 12302,
+      "validation_rows": 3066,
+      "train_accounts": 112,
+      "validation_accounts": 28,
+      "account_overlap": 0,
+      "train_positives": 545,
+      "validation_positives": 101,
+      "train_positive_rate": 0.04430173955454398,
+      "validation_positive_rate": 0.03294194390084801,
+      "average_precision": 0.8575485767511448,
+      "roc_auc": 0.983861219174194,
+      "precision": 0.8651685393258427,
+      "recall": 0.7623762376237624,
+      "f1": 0.8105263157894737,
+      "confusion_matrix": [
+        [
+          2953,
+          12
+        ],
+        [
+          24,
+          77
+        ]
+      ]
+    },
+    {
+      "fold": 5,
+      "train_rows": 12370,
+      "validation_rows": 2998,
+      "train_accounts": 113,
+      "validation_accounts": 27,
+      "account_overlap": 0,
+      "train_positives": 525,
+      "validation_positives": 121,
+      "train_positive_rate": 0.04244139046079224,
+      "validation_positive_rate": 0.04036024016010674,
+      "average_precision": 0.8858133927159455,
+      "roc_auc": 0.9894230962578674,
+      "precision": 0.8947368421052632,
+      "recall": 0.7024793388429752,
+      "f1": 0.7870370370370371,
+      "confusion_matrix": [
+        [
+          2867,
+          10
+        ],
+        [
+          36,
+          85
+        ]
+      ]
+    }
+  ],
+  "fold_summary": {
+    "average_precision": {
+      "mean": 0.8861103276652319,
+      "std": 0.045003865720602915
+    },
+    "roc_auc": {
+      "mean": 0.9841317941080249,
+      "std": 0.00981566900500138
+    },
+    "precision": {
+      "mean": 0.8633656038340373,
+      "std": 0.06356232124623802
+    },
+    "recall": {
+      "mean": 0.7772472299033419,
+      "std": 0.06460584798532608
+    },
+    "f1": {
+      "mean": 0.8169322943161073,
+      "std": 0.05577218061436812
+    }
+  },
+  "oof_metrics": {
+    "average_precision": 0.8897166346115906,
+    "roc_auc": 0.9847970834491714,
+    "precision": 0.8583617747440273,
+    "recall": 0.7786377708978328,
+    "f1": 0.8165584415584416,
+    "confusion_matrix": [
+      [
+        14639,
+        83
+      ],
+      [
+        143,
+        503
+      ]
+    ]
+  },
+  "interpretation": "Cross-validation estimates performance on unseen accounts in this dataset; it is not an independent future-time test."
+}
